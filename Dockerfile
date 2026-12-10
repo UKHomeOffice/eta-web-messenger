@@ -1,4 +1,4 @@
-FROM quay.io/ukhomeofficedigital/hof-nodejs:24.21.0-alpine3.24-v4@sha256:c5d1333e7e965464258596faf4ac16a0eadd36029270ed0d8d94ec9003cae19d AS builder
+FROM quay.io/ukhomeofficedigital/hof-nodejs:24.23.0_2-alpine@sha256:5f64eae9c77a3b2ec4ba92efc7706de9ef0da090bdccb138b347a3a0c78641f4 AS builder
 USER root
 
 # Base alpine image ships no runtime, so install node & yarn from the apk repos
@@ -45,14 +45,14 @@ RUN yarn build
 
 # Create production image
 
-FROM nginx:stable-alpine@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94 AS final
-    
+FROM nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5 AS final
+
 USER root
 
 WORKDIR /app
 
-# Patch CVE-2026-93990 (libexpat) present in the pinned base image
-RUN apk upgrade --no-cache libexpat
+# Apply the Alpine fixes for CVE-2026-140044 and CVE-2026-4738 not yet in the pinned base.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client zlib
 
 # Remove default NGINX config
 RUN rm /etc/nginx/conf.d/default.conf

@@ -139,6 +139,12 @@ LOG_ENDPOINT=REPLACE_ME
 docker run --rm --env-file .env -p 8000:8080 eta-web-messenger:local
 ```
 
+To check the built runtime image against the Core Cloud vulnerability threshold locally:
+
+```bash
+trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 eta-web-messenger:local
+```
+
 ### Tests and linting
 
 - Run unit tests with coverage:
