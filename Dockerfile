@@ -75,7 +75,7 @@ USER 999
 HEALTHCHECK --interval=5m --timeout=3s \
     CMD curl --fail http://localhost:8080 || exit 1
 
-EXPOSE 80
+EXPOSE 8080
 
 # Generate the env values at runtime and start nginx
 CMD ["sh", "-c", "./generate-env.sh && nginx -g 'daemon off;'"]
