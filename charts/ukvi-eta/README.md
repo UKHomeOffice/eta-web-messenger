@@ -24,7 +24,10 @@ Only the proxy port is exposed through the Service, ingress and network policy. 
 
 ## Checks
 
+CI uses [test values](ci/test-values.yaml) for linting and rendering. These are not deployment values.
+
 ```bash
-helm lint charts/ukvi-eta
+helm lint charts/ukvi-eta -f charts/ukvi-eta/ci/test-values.yaml
+helm template release charts/ukvi-eta -f charts/ukvi-eta/ci/test-values.yaml
 helm unittest charts/ukvi-eta
 ```
