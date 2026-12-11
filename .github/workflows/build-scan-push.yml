@@ -9,8 +9,6 @@ on:
             - main
  
 jobs:
-    # Temporarily disabled actual VIPTT image jobs while CVE fixes are in progress.
-    # TODO: Re-enable the real VIPTT image jobs once CVEs are remediated.
     build-scan-hofnotprod:
         if: github.event_name == 'pull_request'
         permissions:
@@ -44,3 +42,22 @@ jobs:
         secrets:
             AWS_ECR_ACCOUNT_ID: ${{ secrets.HOFPROD_AWS_ECR_ACCOUNT_ID }}
             ROLE_TO_ASSUME: ${{ secrets.HOFPROD_ROLE_TO_ASSUME }} 
+
+    promote-image-to-uat:
+        needs: build-scan-hofprod
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        permissions:
+            contents: read
+            id-token: write
+        uses: UKHomeOffice/hof-github-actions/.github/workflows/promote-image-to-uat.yml@main
+        with:
+            service_name: ukvi-eta
+            ecr_repository: ukvi-eta/ukvi-eta-app
+            values_file: argocd/notprod/uat/ukvi-eta/values.yaml
+        secrets:
+            HOF_UKHO_GH_APP_ID: ${{ secrets.HOF_UKHO_GH_APP_ID }}
+            HOF_UKHO_GH_APP_PK: ${{ secrets.HOF_UKHO_GH_APP_PK }}
+            DEPENDABOT_APPROVER_APP_ID: ${{ secrets.DEPENDABOT_APPROVER_APP_ID }}
+            DEPENDABOT_APPROVER_PRIVATE_KEY: ${{ secrets.DEPENDABOT_APPROVER_PRIVATE_KEY }}
+            HOFNOTPROD_ROLE_TO_ASSUME: ${{ secrets.HOFNOTPROD_ROLE_TO_ASSUME }}
+            HOFNOTPROD_AWS_ECR_ACCOUNT_ID: ${{ secrets.HOFNOTPROD_AWS_ECR_ACCOUNT_ID }}
