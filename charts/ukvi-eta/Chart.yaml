@@ -1,0 +1,11 @@
+apiVersion: v2
+name: ukvi-eta
+description: Core Cloud Helm chart for the ETA web messenger (static SPA, nginx-proxy and hof-logging-api sidecars)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - ukvi-eta
+  - web-messenger
+maintainers:
+  - name: Home Office Digital

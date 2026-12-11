@@ -136,7 +136,13 @@ LOG_ENDPOINT=REPLACE_ME
 3. Run the container with the env file and port mapping:
 
 ```bash
-docker run --rm --env-file .env -p 8000:80 eta-web-messenger:local
+docker run --rm --env-file .env -p 8000:8080 eta-web-messenger:local
+```
+
+To check the built runtime image against the Core Cloud vulnerability threshold locally:
+
+```bash
+trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 eta-web-messenger:local
 ```
 
 ### Tests and linting

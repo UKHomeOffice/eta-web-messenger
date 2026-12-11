@@ -1,0 +1,16 @@
+{{- $minReplicas := ternary .Values.autoscaling.minReplicas .Values.app.replicas .Values.autoscaling.enabled }}
+{{- if and .Values.podDisruptionBudget.enabled (gt (int $minReplicas) 1) }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "ukvi-eta.name" . }}
+  namespace: {{ include "ukvi-eta.namespace" . }}
+  labels:
+    {{- include "ukvi-eta.labels" . | nindent 4 }}
+spec:
+  minAvailable: {{ .Values.podDisruptionBudget.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "ukvi-eta.selectorLabels" . | nindent 6 }}
+{{- end }}

@@ -1,0 +1,16 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "ukvi-eta.name" . }}
+  namespace: {{ include "ukvi-eta.namespace" . }}
+  labels:
+    {{- include "ukvi-eta.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    {{- include "ukvi-eta.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: https
+      port: {{ .Values.service.ports.https }}
+      targetPort: https
