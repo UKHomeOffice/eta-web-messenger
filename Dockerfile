@@ -51,8 +51,8 @@ USER root
 
 WORKDIR /app
 
-# Patch CVE-2026-93990 (libexpat) present in the pinned base image
-RUN apk upgrade --no-cache libexpat
+# Apply the Alpine fixes for CVE-2026-140044 and CVE-2026-4738 not yet in the pinned base.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client zlib
 
 # Remove default NGINX config
 RUN rm /etc/nginx/conf.d/default.conf
